@@ -57,7 +57,7 @@ def convert(source, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Convert a TriDTI fold to intermediate REFLECT-DTI CSVs."
+        description="Convert a raw dataset fold to intermediate REFLECT-DTI CSVs."
     )
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

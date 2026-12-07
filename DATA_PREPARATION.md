@@ -19,7 +19,7 @@ For BindingDB or Human, replace `biosnap` in all three places. BioSNAP and Human
 Use the `dataset/DAVIS_5fold/fold0` or `dataset/DrugBank_5fold/fold0` directory from the [pinned TriDTI snapshot](https://github.com/knhc1234/TriDTI/tree/613d41d410d2d52e40dcfff92073787b64a5b6b5). Example:
 
 ```bash
-python convert_tridti.py --source path/to/TriDTI/dataset/DAVIS_5fold/fold0 --output intermediate/davis
+python convert_fold_data.py --source path/to/TriDTI/dataset/DAVIS_5fold/fold0 --output intermediate/davis
 python prepare_data.py --dataset davis --source intermediate/davis --output data/davis
 ```
 

@@ -8,7 +8,7 @@ import numpy as np
 from rdkit import Chem
 from sklearn.model_selection import train_test_split
 
-from convert_tridti import convert
+from convert_fold_data import convert
 
 SPLITS = ("train", "valid", "test")
 SEED = 20261112
