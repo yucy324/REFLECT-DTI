@@ -82,7 +82,7 @@ def train_model(net, train, valid, cfg, schedule):
             cl = symmetric_multi_positive_loss(
                 sim, pos, neg, drug_ids=drug[all_idx], protein_ids=protein[all_idx]
             )
-            loss = ce + cfg["clip_weight"] * cl
+            loss = ce + cfg["relation_loss_weight"] * cl
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
@@ -91,7 +91,7 @@ def train_model(net, train, valid, cfg, schedule):
             )[: len(idx)]
             feedback = (
                 per_row.detach()
-                + cfg.get("feedback_weight", cfg["clip_weight"]) * relation_residual
+                + cfg.get("feedback_weight", cfg["relation_loss_weight"]) * relation_residual
             )
             probability = out["logits"].detach().softmax(1)[:, 1]
             packed = (

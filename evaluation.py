@@ -3,7 +3,7 @@ import torch
 from torch.utils.data import DataLoader
 
 
-def evaluate_model_with_clip(model, dataset, criterion, device, batch_size=64):
+def evaluate_model(model, dataset, criterion, device, batch_size=64):
     from sklearn.metrics import (
         roc_curve,
         auc,
@@ -47,7 +47,7 @@ def evaluate_model_with_clip(model, dataset, criterion, device, batch_size=64):
 
 
 def metrics(net, dataset, batch):
-    v = evaluate_model_with_clip(
+    v = evaluate_model(
         net, dataset, torch.nn.CrossEntropyLoss(), next(net.parameters()).device, batch_size=batch
     )
     return dict(loss=v[0], accuracy=v[1], auc=v[2], aupr=v[5], f1=v[8])

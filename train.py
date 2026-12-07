@@ -21,8 +21,8 @@ def dataset_config(name):
         batch_size=128,
         hidden_dims=[512, 256, 128],
         projection_dim=128,
-        clip_weight=0.5,
-        clip_temperature=0.07,
+        relation_loss_weight=0.5,
+        relation_temperature=0.07,
         floor_fraction=0.5,
         label_smoothing=0.05,
         graph_hidden=128,
@@ -58,7 +58,7 @@ def create_model(graph, train_pairs, query_pairs, cfg, dim, device):
         hidden_dims=cfg["hidden_dims"],
         dropout_rate=cfg["dropout"],
         projection_dim=cfg["projection_dim"],
-        clip_temperature=cfg["clip_temperature"],
+        relation_temperature=cfg["relation_temperature"],
     ).to(device)
     net.train_pairs = train_pairs.to(device)
     net.query_pairs = query_pairs.to(device)

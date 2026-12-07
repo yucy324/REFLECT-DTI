@@ -20,7 +20,7 @@ class ModalityProjector(nn.Module):
         return F.normalize(projected, dim=1)
 
 
-class CLIPDrugTargetNN(nn.Module):
+class DrugTargetPredictor(nn.Module):
 
     def __init__(
         self,
@@ -28,14 +28,14 @@ class CLIPDrugTargetNN(nn.Module):
         hidden_dims=(512, 256, 128),
         dropout_rate=0.2,
         projection_dim=128,
-        clip_temperature=0.07,
+        relation_temperature=0.07,
     ):
-        super(CLIPDrugTargetNN, self).__init__()
+        super(DrugTargetPredictor, self).__init__()
         self.input_dim = input_dim
         self.feature_dim = input_dim // 2
         self.drug_projector = ModalityProjector(self.feature_dim, projection_dim)
         self.protein_projector = ModalityProjector(self.feature_dim, projection_dim)
-        self.logit_scale = nn.Parameter(torch.ones([]) * np.log(1 / clip_temperature))
+        self.logit_scale = nn.Parameter(torch.ones([]) * np.log(1 / relation_temperature))
         layers = []
         layers.append(nn.Linear(input_dim, hidden_dims[0]))
         layers.append(nn.BatchNorm1d(hidden_dims[0]))

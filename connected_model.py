@@ -1,9 +1,9 @@
 import torch
 from torch import nn
-from model import CLIPDrugTargetNN
+from model import DrugTargetPredictor
 
 
-class ConnectedDrugTargetNN(CLIPDrugTargetNN):
+class ConnectedDrugTargetNN(DrugTargetPredictor):
 
     def __init__(
         self,
@@ -11,14 +11,14 @@ class ConnectedDrugTargetNN(CLIPDrugTargetNN):
         hidden_dims=(512, 256, 128),
         dropout_rate=0.2,
         projection_dim=128,
-        clip_temperature=0.07,
+        relation_temperature=0.07,
     ):
         super().__init__(
             input_dim=input_dim,
             hidden_dims=hidden_dims,
             dropout_rate=dropout_rate,
             projection_dim=projection_dim,
-            clip_temperature=clip_temperature,
+            relation_temperature=relation_temperature,
         )
         self.relation_head = nn.Sequential(
             nn.LayerNorm(2 * projection_dim),
