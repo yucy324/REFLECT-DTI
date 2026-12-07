@@ -1,0 +1,42 @@
+{
+  "biosnap": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "dropout": 0.3,
+    "replay_count": 64,
+    "feedback_weight": 0.5,
+    "cosine_lr": true
+  },
+  "bindingdb": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "dropout": 0.5,
+    "replay_count": 32,
+    "feedback_weight": 0.25,
+    "cosine_lr": false
+  },
+  "human": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.3,
+    "replay_count": 32,
+    "feedback_weight": 0.5,
+    "cosine_lr": false
+  },
+  "davis": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "dropout": 0.5,
+    "replay_count": 32,
+    "feedback_weight": 0.5,
+    "cosine_lr": false
+  },
+  "drugbank": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "dropout": 0.1,
+    "replay_count": 32,
+    "feedback_weight": 0.5,
+    "cosine_lr": false
+  }
+}
