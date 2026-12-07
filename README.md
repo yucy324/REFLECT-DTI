@@ -1,6 +1,6 @@
 # REFLECT-DTI
 
-PyTorch implementation for drug–target interaction prediction.
+PyTorch implementation for ''Relational Feedback Learning with Graph-Informed Residual Rectification for Drug--Target Interaction Prediction.''
 
 ## Install
 
